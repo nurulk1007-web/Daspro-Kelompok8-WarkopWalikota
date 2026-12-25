@@ -1,0 +1,43 @@
+# ==================================================
+# (Kelompok 8)
+# Anggota 1 : [Nurul Khairah Lationo  ] - [266250067]  (menu dan stok)
+# Anggota 2 : [Putmadani Butas        ] - [266250075]  (diskon dan biaya)
+# Anggota 3 : [Butsainah Ulya Taqiyyah] - [266250089]  (voucher)
+# Anggota 4 : [Nurul Salsabila Geni   ] - [266250068]  (struk dan laporan)
+# ==================================================
+
+# Data menu (list paralel: urutan yang sama = menu yang sama)
+nama_menu = ["Kopi Susu Gula Aren", "Es Teh Tarik", "Pisang Epe Cokelat Keju", "Jalangkote (isi 3)"]
+harga_menu = [15000, 12000, 18000, 10000]
+stok_menu = [10, 8, 5, 12]
+# Indeks: 0 = Kopi Susu, 1 = Es Teh, 2 = Pisang Epe, 3 = Jalangkote
+# Indeks 0 dan 1 adalah minuman, indeks 2 dan 3 adalah makanan
+file_laporan = "laporan_kelompok8.txt"
+
+
+# ---------- ANGGOTA 1: MENU DAN STOK ----------
+def nurul_pesan():
+    pesanan = [0, 0, 0, 0]  # jumlah porsi tiap menu
+    while True:
+        print("\n=== DAFTAR MENU ===")
+        for i in range(4):
+            print(i + 1, nama_menu[i], "- Rp", harga_menu[i], "| stok:", stok_menu[i])
+        print("0 Selesai")
+
+        pilih = input("Pilih menu (0-4): ")
+        if pilih == "0":
+            return pesanan
+        if pilih not in ["1", "2", "3", "4"]:
+            print("Menu tidak ada!")
+            continue
+        i = int(pilih) - 1
+
+        jumlah = input("Jumlah porsi: ")
+        if not jumlah.isdecimal() or int(jumlah) == 0:
+            print("Jumlah harus angka, minimal 1!")
+        elif int(jumlah) > stok_menu[i]:
+            print("Stok tidak cukup!")
+        elif input("Tambahkan ke pesanan? (y/n): ").lower() == "y":
+            pesanan[i] += int(jumlah)
+            stok_menu[i] -= int(jumlah)
+
