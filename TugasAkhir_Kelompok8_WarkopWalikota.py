@@ -41,3 +41,18 @@ def nurul_pesan():
             pesanan[i] += int(jumlah)
             stok_menu[i] -= int(jumlah)
 
+# ---------- ANGGOTA 2: DISKON DAN BIAYA ----------
+def putma_hitung(pesanan):
+    subtotal = 0
+    for i in range(4):
+        subtotal += harga_menu[i] * pesanan[i]
+
+    # Potongan Rp 10.000 jika subtotal kelipatan Rp 10.000
+    diskon = 0
+    if subtotal % 10000 == 0:
+        diskon = 10000
+
+# Biaya kemasan Rp 1.000 per gelas minuman
+biaya =  (pesan[0] + pesanan [1] * 1000
+return subtotal,diskon, biaya
+
