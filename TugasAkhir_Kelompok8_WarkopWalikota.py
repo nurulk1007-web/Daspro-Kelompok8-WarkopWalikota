@@ -66,4 +66,61 @@ def gina_cek_voucher(kode):
     for angka in kode[-4:]:
         jumlah += int(angka)
     return jumlah % 2 == 0
+    # ---------- ANGGOTA 4: STRUK DAN LAPORAN ----------
+def anggota4_struk(nama, pesanan, subtotal, diskon, voucher, biaya, total):
+    print("\n========== STRUK ==========")
+    print("SISTEM KASIR DIRLI BEBAN")
+    print("Pelanggan:", nama)
+    for i in range(4):
+        if pesanan[i] > 0:
+            print(nama_menu[i], "x", pesanan[i], "= Rp", harga_menu[i] * pesanan[i])
+    print("Subtotal : Rp", subtotal)
+    print("Diskon   : Rp", diskon)
+    print("Voucher  : Rp", voucher)
+    print("Kemasan  : Rp", biaya)
+    print("TOTAL    : Rp", total)
+
+    file = open(file_laporan, "a")  # 'a' = tambah data
+    file.write(nama + "," + str(total) + "\n")
+    file.close()
+    def acha_rekap():
+    open(file_laporan, "a").close()  # buat file jika belum ada
+    file = open(file_laporan, "r")   # 'r' = baca data
+    pendapatan = 0
+    print("\n===== LAPORAN HARIAN =====")
+    for baris in file:
+        print(baris.strip())
+        pendapatan += int(baris.split(",")[-1])
+    file.close()
+    print("TOTAL PENDAPATAN: Rp", pendapatan)
+    # ---------- PROGRAM UTAMA ----------
+print("===== SISTEM KASIR DIRLI BEBAN =====")
+while True:
+    print("\n1. Pelanggan baru\n2. Tutup kasir")
+    pilihan = input("Pilih (1/2): ")
+    if pilihan == "2":
+        acha_rekap()
+        break
+    if pilihan != "1":
+        print("Pilihan tidak valid!")
+        continue
+
+    nama = input("Nama pelanggan: ").strip() or "Umum"
+    pesanan = nurul_pesan()
+    if sum(pesanan) == 0:
+        print("Tidak ada pesanan.")
+        continue
+        subtotal, diskon, biaya = putma_hitung(pesanan)
+    voucher = 0
+    kode = input("Kode voucher (kosongkan jika tidak ada): ")
+    if gina_cek_voucher(kode):
+        voucher = 5000
+        print("Voucher valid!")
+    elif kode != "":
+        print("Voucher tidak valid!")
+    total = subtotal - diskon - voucher + biaya
+    if total < 0:  # total bayar tidak boleh minus
+        total = 0
+
+    anggota4_struk(nama, pesanan, subtotal, diskon, voucher, biaya, total)
 
