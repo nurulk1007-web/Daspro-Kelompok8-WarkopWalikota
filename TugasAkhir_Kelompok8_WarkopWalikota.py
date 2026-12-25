@@ -56,3 +56,14 @@ def putma_hitung(pesanan):
 biaya =  (pesan[0] + pesanan [1] * 1000
 return subtotal,diskon, biaya
 
+
+# ---------- ANGGOTA 3: CEK VOUCHER ----------
+def gina_cek_voucher(kode):
+    # 8 karakter, 4 karakter akhir angka dan jumlahnya genap
+    if len(kode) != 8 or not kode[-4:].isdecimal():
+        return False
+    jumlah = 0
+    for angka in kode[-4:]:
+        jumlah += int(angka)
+    return jumlah % 2 == 0
+
